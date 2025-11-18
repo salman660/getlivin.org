@@ -1,0 +1,1393 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <title>Livin – AI Student Housing Marketplace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .font-geist { font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+    body { font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .animate-fadeSlideIn { animation: fadeSlideIn 0.8s ease-out 0.1s both; }
+    .animate-fadeSlideIn-delay-200 { animation: fadeSlideIn 0.8s ease-out 0.2s both; }
+    .animate-fadeSlideIn-delay-400 { animation: fadeSlideIn 0.8s ease-out 0.4s both; }
+    .animate-fadeSlideIn-delay-600 { animation: fadeSlideIn 0.8s ease-out 0.6s both; }
+
+    .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .hover-lift:hover { transform: translateY(-2px); }
+
+    @keyframes scroll-testimonials {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    .testimonial-scroll-container {
+      animation: scroll-testimonials 30s linear infinite;
+      will-change: transform;
+    }
+    .testimonial-scroll-container:hover { animation-play-state: paused; }
+
+    .border-gradient { position: relative; }
+    .border-gradient::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 0.75rem;
+      padding: 1px;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      background: linear-gradient(225deg,
+      rgba(255,255,255,0.0) 0%,
+      rgba(255,255,255,0.22) 50%,
+      rgba(255,255,255,0.0) 100%);
+      pointer-events: none;
+    }
+
+    .border-gradient-pill { position: relative; }
+    .border-gradient-pill::before {
+      content:"";
+      position: absolute;
+      inset:0;
+      border-radius:9999px;
+      padding:1px;
+      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      mask-composite:exclude;
+      background:linear-gradient(90deg,rgba(255,255,255,0.15),rgba(255,255,255,0));
+      pointer-events:none;
+    }
+
+    .button {
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      background: radial-gradient(65.28% 65.28% at 50% 100%, rgba(94,234,212,0.8) 0%, rgba(59,130,246,0) 100%),
+                  linear-gradient(135deg, #6366f1, #0ea5e9);
+      border-radius: 0.9rem;
+      border: none;
+      outline: none;
+      padding: 0.75rem 1.3rem;
+      min-height: 2.9rem;
+      min-width: 6.6rem;
+    }
+    .button::before,
+    .button::after {
+      content: "";
+      position: absolute;
+      transition: all 0.5s ease-in-out;
+      z-index: 0;
+    }
+    .button::before {
+      inset: 1px;
+      background: linear-gradient(177.95deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 100%);
+      border-radius: calc(0.9rem - 1px);
+    }
+    .button::after {
+      inset: 2px;
+      background: radial-gradient(65.28% 65.28% at 50% 100%, rgba(94,234,212,0.75) 0%, rgba(59,130,246,0) 100%),
+                  linear-gradient(135deg, #4f46e5, #0ea5e9);
+      border-radius: calc(0.9rem - 2px);
+    }
+    .button:active { transform: scale(0.96); }
+    .inner {
+      z-index: 2;
+      gap: 0.4rem;
+      position: relative;
+      width: 100%;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.5;
+      transition: color 0.2s ease-in-out;
+    }
+    .inner svg.icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      transition: transform 0.3s ease;
+      stroke: white;
+      fill: none;
+    }
+    .button:hover svg.icon { transform: translateX(2px); }
+
+    .points_wrapper {
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      position: absolute;
+      z-index: 1;
+    }
+    .points_wrapper.point {
+      bottom: -10px;
+      position: absolute;
+      animation: floating-points infinite ease-in-out;
+      pointer-events: none;
+      width: 2px;
+      height: 2px;
+      background-color: #fff;
+      border-radius: 9999px;
+    }
+    @keyframes floating-points {
+      0% { transform: translateY(0); opacity: 1; }
+      85% { opacity: 0; }
+      100% { transform: translateY(-55px); opacity: 0; }
+    }
+    .point:nth-child(1) { left: 10%; opacity: 1; animation-duration: 2.35s; animation-delay: 0.2s; }
+    .point:nth-child(2) { left: 30%; opacity: 0.7; animation-duration: 2.5s; animation-delay: 0.5s; }
+    .point:nth-child(3) { left: 25%; opacity: 0.8; animation-duration: 2.2s; animation-delay: 0.1s; }
+    .point:nth-child(4) { left: 44%; opacity: 0.6; animation-duration: 2.05s; }
+    .point:nth-child(5) { left: 50%; opacity: 1; animation-duration: 1.9s; }
+    .point:nth-child(6) { left: 75%; opacity: 0.5; animation-duration: 1.5s; animation-delay: 1.5s; }
+    .point:nth-child(7) { left: 88%; opacity: 0.9; animation-duration: 2.2s; animation-delay: 0.2s; }
+    .point:nth-child(8) { left: 58%; opacity: 0.8; animation-duration: 2.25s; animation-delay: 0.2s; }
+    .point:nth-child(9) { left: 98%; opacity: 0.6; animation-duration: 2.6s; animation-delay: 0.1s; }
+    .point:nth-child(10) { left: 65%; opacity: 1; animation-duration: 2.5s; animation-delay: 0.2s; }
+
+    .accordion-item button[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Animation on Scroll */
+    .animate-on-scroll { animation-play-state: paused !important; }
+    .animate-on-scroll.animate { animation-play-state: running !important; }
+  </style>
+  <script>
+    (function () {
+      const once = true;
+      if (!window.__inViewIO) {
+        window.__inViewIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate");
+              if (once) window.__inViewIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+      }
+      window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+        document.querySelectorAll(selector).forEach((el) => {
+          window.__inViewIO.observe(el);
+        });
+      };
+      document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+    })();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('[data-accordion-trigger]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          panel.hidden = expanded;
+        });
+      });
+    });
+  </script>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style></head>
+<body class="antialiased text-slate-900 bg-slate-950/95">
+
+<!-- Background (image) added by Aura -->
+<div class="fixed bg-center -z-10 w-full h-screen bg-cover top-0" style="background-image: url(&quot;https://www.getlivin.org/LivinLogo.png?w=800&amp;q=80&quot;); mask-image: linear-gradient(180deg, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, black 0%, black 80%, transparent);" data-alpha-mask="80"></div>
+  <!-- Soft gradient background -->
+  <div class="pointer-events-none fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-950"></div>
+    <div class="absolute -top-40 -left-40 h-[32rem] w-[32rem] rounded-full bg-gradient-to-br from-indigo-500/35 via-fuchsia-500/30 to-sky-400/25 blur-3xl"></div>
+    <div class="absolute top-40 right-[-8rem] h-[28rem] w-[28rem] rounded-full bg-gradient-to-tr from-sky-500/30 via-emerald-400/25 to-indigo-500/30 blur-3xl"></div>
+    <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/10 via-white/0 to-transparent"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/10 animate-fadeSlideIn">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <a href="#" class="inline-flex items-center gap-2">
+            <img src="https://www.getlivin.org/LivinLogo.png" alt="Livin Logo" class="w-9 h-9 rounded-2xl shadow-[0_0_0_1px_rgba(255,255,255,0.16)]">
+            <span class="text-lg tracking-tight font-medium text-white">Livin</span>
+          </a>
+        </div>
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#where" class="text-slate-300 hover:text-white transition">Where are you Livin</a>
+          <a href="#listings" class="text-slate-300 hover:text-white transition">Housing</a>
+          <a href="#how" class="text-slate-300 hover:text-white transition">How it works</a>
+          <a href="#why" class="text-slate-300 hover:text-white transition">Why Livin</a>
+          <a href="#faq" class="text-slate-300 hover:text-white transition">FAQ</a>
+        </div>
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <button class="hidden sm:inline-flex text-sm text-slate-200/80 hover:text-white transition">
+            Log in
+          </button>
+          <button class="button">
+            <div class="points_wrapper">
+              <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+              <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+            </div>
+            <span class="inner">
+              Get started
+              <svg class="icon" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="sm:pt-28 lg:pt-32 pt-24 pb-20">
+  <!-- Hero -->
+  <section class="z-10 relative">
+    <div class="sm:px-6 lg:px-8 md:pt-10 max-w-7xl mr-auto ml-auto pt-6 pr-4 pl-4">
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-center">
+        <!-- Left -->
+        <div class="lg:max-w-2xl max-w-xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-slate-100/80 animate-fadeSlideIn tracking-tight">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-tr from-indigo-500 to-sky-400 text-[0.7rem] font-medium">AI</span>
+            <span class="flex items-center gap-2">
+                Meet Hoshi — your housing copilot
+                <span class="h-[1px] w-8 bg-gradient-to-r from-white/40 to-transparent"></span>
+            </span>
+          </div>
+          <h1 class="animate-fadeSlideIn-delay-200 text-4xl font-light text-white tracking-tight mt-5 sm:text-5xl lg:text-6xl xl:text-6xl">
+            Your next home is just one prompt away.</h1>
+          <p class="sm:text-lg animate-fadeSlideIn-delay-400 leading-relaxed text-base text-slate-200/90 mt-5">
+            Livin turns one simple prompt into verified listings, trusted roommates, and campus‑ready housing plans.
+            Safe, transparent, and built for students and universities.
+          </p>
+
+          <!-- Search box -->
+          <div class="mt-7 sm:mt-8 space-y-3 animate-fadeSlideIn-delay-600">
+            <div class="border-gradient rounded-2xl">
+              <div class="relative rounded-2xl bg-slate-950/60 border border-white/10 backdrop-blur-xl shadow-[0_18px_60px_rgba(15,23,42,0.75)]">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 p-3 sm:p-3.5">
+                  <div class="flex-1 flex gap-3 gap-x-3 gap-y-3 items-center">
+                    <div class="flex text-slate-100 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-sky-400 to-sky-600 w-9 h-9 rounded-xl items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="search" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249); width: 16px; height: 16px;">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                      </svg>
+                    </div>
+ <div class="flex-1">
+  <input type="text" 
+         class="outline-none sm:text-base placeholder:text-slate-400 text-sm text-slate-50 bg-transparent w-full border-0" 
+         placeholder="Ask things like &quot; &quot;" 
+         data-static-placeholder="Ask things like &quot; &quot;" 
+         data-phrases='["Fully furnished apartment","Private room near campus","Cheap summer sublet","Roommates who study late"]'
+         style="caret-color: transparent" 
+         id="typing-input">
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const input = document.getElementById('typing-input');
+  if (!input) return;
+
+  const phrases = JSON.parse(input.getAttribute('data-phrases') || '[]');
+  const staticText = 'Ask things like "';
+  const closingQuote = '"';
+  const cursorChar = '|';
+  
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+  let lastTime = 0;
+  let delay = 100;
+  let animationFrameId;
+
+  function typeEffect(ts) {
+    if (!input.isConnected) {
+      cancelAnimationFrame(animationFrameId);
+      return;
+    }
+
+    if (!lastTime) lastTime = ts;
+    const delta = ts - lastTime;
+    
+    if (delta < delay) {
+      animationFrameId = requestAnimationFrame(typeEffect);
+      return;
+    }
+    lastTime = ts;
+
+    const phrase = phrases[phraseIndex] || '';
+
+    if (!deleting) {
+      charIndex++;
+      if (charIndex > phrase.length) {
+        deleting = true;
+        delay = 2000; // Pause at the end of the phrase
+      }
+    } else {
+      if (charIndex > 0) {
+        charIndex--;
+        delay = 40;
+      } else {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 500; // Pause before starting new phrase
+      }
+    }
+
+    const visible = phrase.slice(0, charIndex);
+    input.placeholder = staticText + visible + (deleting ? '' : cursorChar) + closingQuote;
+
+    delay = deleting ? 40 : 80;
+    animationFrameId = requestAnimationFrame(typeEffect);
+  }
+
+  // Start the animation
+  animationFrameId = requestAnimationFrame(typeEffect);
+
+  // Clean up on input focus/blur
+  input.addEventListener('focus', () => {
+    if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+      input.placeholder = input.getAttribute('data-static-placeholder');
+    }
+  });
+
+  input.addEventListener('blur', () => {
+    if (!animationFrameId) {
+      animationFrameId = requestAnimationFrame(typeEffect);
+    }
+  });
+
+  // Clean up if the element is removed from DOM
+  const observer = new MutationObserver(() => {
+    if (!document.body.contains(input)) {
+      cancelAnimationFrame(animationFrameId);
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>
+                  </div>
+                  <div class="flex flex-col xs:flex-row gap-2 sm:gap-3">
+                    <button class="button w-full sm:w-auto">
+                        <div class="points_wrapper">
+                          <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+                          <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+                        </div>
+                        <span class="inner">
+                          Ask Hoshi
+                          <svg class="icon" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                          </svg>
+                        </span>
+                      </button>
+                  </div>
+                </div>
+                <div class="px-3.5 pb-3 sm:pb-3.5">
+                  <div class="flex flex-wrap gap-1.5 text-[0.7rem] sm:text-xs text-slate-200/90">
+                    <span class="text-slate-400 mr-1">Popular:</span>
+                    <button class="border-gradient-pill relative rounded-full bg-white/5 px-3 py-1 hover:bg-white/10 transition">
+                        Near campus
+                      </button>
+                    <button class="border-gradient-pill relative rounded-full bg-white/5 px-3 py-1 hover:bg-white/10 transition">
+                        Quiet study space
+                      </button>
+                    <button class="border-gradient-pill relative rounded-full bg-white/5 px-3 py-1 hover:bg-white/10 transition">
+                        3 roommates · fall semester
+                      </button>
+                    <button class="border-gradient-pill relative rounded-full bg-white/5 px-3 py-1 hover:bg-white/10 transition">
+                        Pet friendly
+                      </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trust strip -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 text-xs sm:text-sm text-slate-300/90">
+              <div class="flex -space-x-2">
+                <img class="h-7 w-7 rounded-full ring-2 ring-slate-900 object-cover" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=320&amp;q=80" alt="" style="">
+                <img class="h-7 w-7 rounded-full ring-2 ring-slate-900 object-cover" src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" alt="" style="">
+                <img class="h-7 w-7 rounded-full ring-2 ring-slate-900 object-cover" src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" alt="" style="">
+                <div class="h-7 w-7 rounded-full ring-2 ring-slate-900 bg-slate-800 flex items-center justify-center text-[0.65rem] text-slate-100">
+                  +24k
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="">Trusted by students at 400+ campuses</span>
+                <span class="hidden sm:inline-flex items-center gap-1 text-emerald-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="badge-check" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 14px; height: 14px;"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    Verified listings only
+                  </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right visual -->
+        <div class="relative">
+          <div class="border-gradient rounded-3xl animate-fadeSlideIn-delay-400">
+            <div class="relative rounded-3xl bg-gradient-to-b from-white/10 via-white/5 to-slate-900/80 border border-white/15 backdrop-blur-2xl shadow-[0_24px_80px_rgba(15,23,42,0.95)] overflow-hidden">
+              <!-- Top bar -->
+              <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+                <div class="flex items-center gap-2 text-xs text-slate-100">
+                  <div class="flex -space-x-1">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-sky-400/80"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-fuchsia-400/80"></span>
+                  </div>
+                  <span class="uppercase tracking-[0.16em] text-[0.6rem] text-slate-300/80">
+                      Hoshi is searching…
+                    </span>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[0.65rem] text-slate-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="clock" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(226, 232, 240);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Under 5 seconds
+                  </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 sm:p-5 pt-4 pr-4 pb-4 pl-4 gap-x-4 gap-y-4">
+                <!-- Listing card -->
+                <article class="overflow-hidden hover-lift bg-slate-950/70 border-white/10 border rounded-2xl relative">
+  <div class="relative h-32 sm:h-36 bg-cover bg-center" style="background-image:url('https://images.craigslist.org/00h0h_40t6sBk7zqm_07104E_1200x900.jpg?w=1200&amp;q=80');">
+    <div class="bg-center bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent bg-[url(https://images.craigslist.org/00h0h_40t6sBk7zqm_07104E_1200x900.jpg?w=800&amp;q=80)] bg-cover absolute top-0 right-0 bottom-0 left-0">
+</div>
+    <div class="flex flex-wrap gap-1 text-[0.65rem] absolute top-2 left-2 gap-x-1 gap-y-1">
+      <span class="flex items-center gap-1 text-slate-100 bg-slate-950/75 border-white/20 border rounded-full pt-0.5 pr-2 pb-0.5 pl-2">
+                          <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      Verified
+      </span>
+      <span class="rounded-full bg-slate-900/70 border border-white/20 px-2 py-0.5 text-slate-100 flex items-center gap-1">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="clock" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                          3 min to campus
+                        </span>
+    </div>
+    <div class="absolute bottom-2 left-2 right-2 flex items-end justify-between">
+      <div class="">
+        <p class="text-[0.85rem] text-slate-200">Studio · 1 bath</p>
+        <p class="text-sm font-medium tracking-tight text-white">Elm Street Loft</p>
+      </div>
+      <p class="text-right text-[0.85rem] text-slate-100">
+        <span class="font-medium">$1,190</span>
+        <span class="text-slate-400">/mo</span>
+      </p>
+    </div>
+  </div>
+  <div class="p-3.5 space-y-2">
+    <div class="flex items-center justify-between text-[0.75rem] text-slate-300">
+      <span class="inline-flex items-center gap-1" style=""><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="school" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(203, 213, 225);"><path d="M14 22v-4a2 2 0 1 0-4 0v4"></path><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"></path><path d="M18 5v17"></path><path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6"></path><path d="M6 5v17"></path><circle cx="12" cy="9" r="2"></circle></svg> Boston University</span>
+      <span class="inline-flex items-center gap-1 text-emerald-300">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="check" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 14px; height: 14px;"><path d="M20 6 9 17l-5-5"></path></svg>
+                          Parent‑approved
+                        </span>
+    </div>
+    <div class="flex items-center justify-between text-[0.7rem] text-slate-400">
+      <span class="">Aug 25 – May 30</span>
+      <span class="">Wi‑Fi · In‑unit laundry · Study nook</span>
+    </div>
+  </div>
+</article>
+
+                <!-- Stack of mini cards: roommates, prompts, stats -->
+                <div class="flex flex-col gap-3">
+                  <div class="rounded-2xl bg-slate-950/80 border border-white/10 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between text-[0.75rem] text-slate-100">
+                      <div class="flex items-center gap-2">
+                        <div class="flex -space-x-1.5">
+                          <img class="h-6 w-6 rounded-full ring-2 ring-slate-950 object-cover" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=320&amp;q=80" alt="" style="">
+                          <img class="h-6 w-6 rounded-full ring-2 ring-slate-950 object-cover" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=320&amp;q=80" alt="" style="">
+                          <img class="h-6 w-6 rounded-full ring-2 ring-slate-950 object-cover" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=320&amp;q=80" alt="" style="">
+                        </div>
+                        <span class="">Matched roommates</span>
+                      </div>
+                      <span class="text-emerald-300 text-[0.7rem]">98% compatibility</span>
+                    </div>
+                    <p class="text-[0.75rem] text-slate-300">
+                      “Night owl · CS major · quiet weekdays · loves board games.”
+                    </p>
+                  </div>
+
+                  <div class="rounded-2xl bg-gradient-to-br from-indigo-500/15 via-sky-400/10 to-slate-950 border border-white/10 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between text-[0.75rem] text-slate-100">
+                      <span class="inline-flex items-center gap-1.5">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="message-square-text" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249); width: 14px; height: 14px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M13 8H7"></path><path d="M17 12H7"></path></svg>
+                          Hoshi’s prompt
+                        </span>
+                      <span class="text-[0.7rem] text-slate-200/90">Ready in 3.2 seconds</span>
+                    </div>
+                    <p class="text-[0.75rem] text-slate-100">
+                      “Show 1–3 bedroom places near UC Berkeley under $1,200, walking distance to campus, quiet after
+                      10pm.”
+                    </p>
+                  </div>
+
+                  <div class="rounded-2xl bg-slate-950/80 border border-white/10 p-3.5 grid grid-cols-2 gap-3 text-[0.75rem] text-slate-200">
+                    <div>
+                      <p class="text-xs text-slate-400">Saved time</p>
+                      <p class="text-sm font-medium tracking-tight text-emerald-300">7 hrs</p>
+                    </div>
+                    <div class="">
+                      <p class="text-xs text-slate-400">Average response</p>
+                      <p class="text-sm font-medium tracking-tight text-sky-300">&lt; 2 min</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-4 h-28 w-28 rounded-full bg-gradient-to-tr from-indigo-500/30 via-fuchsia-500/30 to-sky-400/30 blur-2xl opacity-80 pointer-events-none">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where are you Livin -->
+  <section class="md:mt-24 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.1s_both] animate mt-20" id="where">
+    <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+      <div class="border-gradient rounded-3xl">
+        <div class="rounded-3xl bg-slate-950/70 border border-white/10 backdrop-blur-2xl p-5 sm:p-7 lg:p-8">
+          <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start lg:items-center">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-4">
+
+                <div class="">
+                  <h2 class="sm:text-3xl lg:text-4xl text-2xl font-light text-white tracking-tight">
+                    Where are you <span class="text-indigo-300">Livin</span> next semester?
+                  </h2>
+                  <p class="mt-2 text-sm sm:text-base text-slate-300">
+                    Compare campuses, neighborhoods, and commute times in one simple view.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-4">
+                <button class="hover-lift rounded-2xl bg-slate-900/70 border border-white/10 p-3.5 text-left">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm text-slate-100 tracking-tight">I know my school</span>
+                      <svg data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300" stroke-width="1.5"></svg>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-400">We’ll map your options in minutes.</p>
+                  </button>
+                <button class="hover-lift rounded-2xl bg-slate-900/70 border border-white/10 p-3.5 text-left">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm text-slate-100 tracking-tight">I’m deciding between schools</span>
+                      <svg data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300" stroke-width="1.5"></svg>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-400">Compare cost of living and housing safety.</p>
+                  </button>
+                <button class="hover-lift rounded-2xl bg-slate-900/70 border border-white/10 p-3.5 text-left">
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm text-slate-100 tracking-tight">I’m studying abroad</span>
+                      <svg data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300" stroke-width="1.5"></svg>
+                    </div>
+                    <p class="mt-1 text-xs text-slate-400">Verified sublets near global campuses.</p>
+                  </button>
+              </div>
+            </div>
+
+            <!-- School quick select -->
+            <div class="w-full lg:w-80 xl:w-96">
+              <div class="rounded-2xl bg-slate-950/80 border border-white/10 p-4 space-y-3">
+                <label class="text-xs uppercase tracking-[0.16em] text-slate-400">Choose your school</label>
+                <div class="relative">
+                  <div class="flex items-center gap-2 rounded-2xl bg-slate-900/80 border border-white/15 px-3 py-2.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="search" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(203, 213, 225);">
+                      <circle cx="11" cy="11" r="8" class=""></circle>
+                      <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input type="text" placeholder="Search universities, colleges, programs" class="w-full bg-transparent border-0 outline-none text-sm text-slate-100 placeholder:text-slate-500">
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs mt-1">
+                  <span class="text-slate-400 mr-1">Popular:</span>
+                  <button class="border-gradient-pill relative rounded-full bg-white/5 px-2.5 py-1 text-slate-100 hover:bg-white/10 transition">
+                      UCLA
+                    </button>
+                  <button class="border-gradient-pill relative rounded-full bg-white/5 px-2.5 py-1 text-slate-100 hover:bg-white/10 transition">
+                      NYU
+                    </button>
+                  <button class="border-gradient-pill relative rounded-full bg-white/5 px-2.5 py-1 text-slate-100 hover:bg-white/10 transition">
+                      UT Austin
+                    </button>
+                  <button class="border-gradient-pill relative rounded-full bg-white/5 px-2.5 py-1 text-slate-100 hover:bg-white/10 transition">
+                      McGill
+                    </button>
+                </div>
+
+                <div class="mt-3 grid grid-cols-3 gap-3 text-xs text-slate-200">
+                  <div class="">
+                    <p class="text-slate-400 mb-0.5">Campuses</p>
+                    <p class="text-sm font-medium tracking-tight text-white">420+</p>
+                  </div>
+                  <div class="">
+                    <p class="text-slate-400 mb-0.5">Listings</p>
+                    <p class="text-sm font-medium tracking-tight text-white">85k</p>
+                  </div>
+                  <div class="">
+                    <p class="text-slate-400 mb-0.5">Cities</p>
+                    <p class="text-sm font-medium tracking-tight text-white">160+</p>
+                  </div>
+                </div>
+
+                <button class="button w-full mt-1.5">
+                    <div class="points_wrapper">
+                      <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+                      <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+                    </div>
+                    <span class="inner">
+                      Start with my campus
+                      <svg class="icon" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </span>
+                  </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Housing Posts -->
+  <section class="md:mt-24 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.15s_both] mt-20 animate" id="listings">
+  <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+    <div class="flex gap-4 sm:mb-5 mb-4 gap-x-4 gap-y-4 items-center justify-between">
+      <div class="">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white">
+          Recent housing posts
+        </h2>
+        <p class="sm:text-base text-sm text-slate-300 mt-2">
+          Fresh, verified listings updated in real time around top campuses.
+        </p>
+      </div>
+      <button class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/15 px-3.5 py-2 text-xs text-slate-100 hover:bg-white/10 transition">
+            View all listings
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="arrow-right" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249);">
+  <path d="M5 12h14"></path>
+  <path d="m12 5 7 7-7 7"></path>
+</svg>
+          </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
+      <!-- Card 1 -->
+      <article class="hover-lift rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden border-gradient">
+        <div class="relative h-40 sm:h-44 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1590490359854-dfba19688d70?w=1400&amp;q=80');">
+          <div class="bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent absolute top-0 right-0 bottom-0 left-0">
+          </div>
+          <div class="absolute top-2 left-2 flex gap-1.5 text-[0.7rem]">
+            <span class="inline-flex items-center gap-1 rounded-full bg-slate-950/80 border border-white/20 px-2 py-0.5 text-slate-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[12px] h-[12px]" data-lucide="badge-check" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 12px; height: 12px;"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  Verified
+                </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-slate-900/80 border border-white/20 px-2 py-0.5 text-slate-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[12px] h-[12px]" data-lucide="clock" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249); width: 12px; height: 12px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  Posted 2h ago
+                </span>
+          </div>
+          <div class="absolute bottom-2 left-2 right-2 flex items-end justify-between">
+            <div class="">
+              <p class="text-xs text-slate-200">2 bed · 1.5 bath · 780 sq ft</p>
+              <p class="text-sm sm:text-base font-medium tracking-tight text-white">Sunset Row Walk‑Up</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm sm:text-base text-white font-medium tracking-tight">$1,480</p>
+              <p class="text-[0.7rem] text-slate-400">per month</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-3.5 sm:p-4 space-y-2">
+          <div class="flex items-center justify-between text-[0.8rem] text-slate-300">
+            <span class="inline-flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="map-pin" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(203, 213, 225);">
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+  <circle cx="12" cy="10" r="3"></circle>
+</svg>
+                  Near University of Washington
+                </span>
+            <span class="inline-flex items-center gap-1 text-emerald-300">
+                  <svg data-lucide="walk" class="w-3.5 h-3.5" stroke-width="1.5"></svg>
+                  7 min walk
+                </span>
+          </div>
+          <div class="flex items-center justify-between text-[0.75rem] text-slate-400">
+            <span>Aug – May · Furnished · In‑unit washer/dryer</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="hover-lift rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden border-gradient">
+        <div class="relative h-40 sm:h-44 bg-cover bg-center" style="background-image:url('https://images.craigslist.org/00h0h_40t6sBk7zqm_07104E_1200x900.jpg?w=1400&amp;q=80');">
+          <div class="bg-center bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent bg-[url(https://images.craigslist.org/00h0h_40t6sBk7zqm_07104E_1200x900.jpg)] bg-cover absolute top-0 right-0 bottom-0 left-0">
+          </div>
+          <div class="absolute top-2 left-2 flex gap-1.5 text-[0.7rem]">
+            <span class="inline-flex items-center gap-1 text-slate-50 bg-fuchsia-500/90 rounded-full pt-0.5 pr-2 pb-0.5 pl-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[12px] h-[12px]" data-lucide="star" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(248, 250, 252); width: 12px; height: 12px;"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                  New sublet
+                </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-slate-900/80 border border-white/20 px-2 py-0.5 text-slate-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[12px] h-[12px]" data-lucide="leaf" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249); width: 12px; height: 12px;"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                  Spring only
+                </span>
+          </div>
+          <div class="absolute bottom-2 left-2 right-2 flex items-end justify-between">
+            <div class="">
+              <p class="text-xs text-slate-200">Private room in 4 bed</p>
+              <p class="text-sm sm:text-base font-medium tracking-tight text-white">Greenpoint Loft Share</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm sm:text-base text-white font-medium tracking-tight">$1,090</p>
+              <p class="text-[0.7rem] text-slate-400">per month</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-3.5 sm:p-4 space-y-2">
+          <div class="flex items-center justify-between text-[0.8rem] text-slate-300">
+            <span class="inline-flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="map-pin" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(203, 213, 225);">
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+  <circle cx="12" cy="10" r="3"></circle>
+</svg>
+                  Near NYU
+                </span>
+            <span class="inline-flex items-center gap-1 text-sky-300">
+                  <svg data-lucide="train" class="w-3.5 h-3.5" stroke-width="1.5"></svg>
+                  1 stop · 12 min
+                </span>
+          </div>
+          <div class="flex items-center justify-between text-[0.75rem] text-slate-400">
+            <span>Jan – May · Rooftop access · Study nook</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="hover-lift rounded-2xl bg-slate-950/70 border border-white/10 overflow-hidden border-gradient">
+        <div class="relative h-40 sm:h-44 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1400&amp;q=80');">
+          <div class="bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent absolute top-0 right-0 bottom-0 left-0"></div>
+          <div class="absolute top-2 left-2 flex gap-1.5 text-[0.7rem]">
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-2 py-0.5 text-slate-50">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[12px] h-[12px]" data-lucide="heart-handshake" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(248, 250, 252); width: 12px; height: 12px;"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg>
+                  Partner housing
+                </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-slate-900/80 border border-white/20 px-2 py-0.5 text-slate-100">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[12px] h-[12px]" data-lucide="briefcase" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249); width: 12px; height: 12px;"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+                  Utilities included
+                </span>
+          </div>
+          <div class="absolute bottom-2 left-2 right-2 flex items-end justify-between">
+            <div class="">
+              <p class="text-xs text-slate-200">1 bed · 1 bath</p>
+              <p class="text-sm sm:text-base font-medium tracking-tight text-white">Campus View Flats</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm sm:text-base text-white font-medium tracking-tight">$980</p>
+              <p class="text-[0.7rem] text-slate-400">per month</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-3.5 sm:p-4 space-y-2">
+          <div class="flex items-center justify-between text-[0.8rem] text-slate-300">
+            <span class="inline-flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="map-pin" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(203, 213, 225);"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  Near University of Toronto
+                </span>
+            <span class="inline-flex items-center gap-1 text-emerald-300">
+                  <svg data-lucide="sparkles" class="w-3.5 h-3.5" stroke-width="1.5"></svg>
+                  New building
+                </span>
+          </div>
+          <div class="flex items-center justify-between text-[0.75rem] text-slate-400">
+            <span class="">Year‑long · Gym · Study lounges · 24/7 security</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+  <!-- Three action boxes -->
+  <section class="mt-18 md:mt-20 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.2s_both] animate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 lg:gap-6 gap-x-4 gap-y-4">
+        <!-- Post sublet -->
+        <div class="hover-lift rounded-3xl bg-slate-950/80 border border-white/10 p-5 sm:p-6 border-gradient">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-fuchsia-500/20 text-fuchsia-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="arrow-up-right" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(240, 171, 252); width: 16px; height: 16px;"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                </span>
+              <h3 class="text-base sm:text-lg font-medium tracking-tight text-white">
+                Post your sublet
+              </h3>
+            </div>
+            <span class="text-[0.7rem] text-slate-400">Under 90 seconds</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-300 mb-4">
+            List your place with built‑in safety checks, verified profiles, and guidance on pricing.
+          </p>
+          <button class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-fuchsia-200 hover:text-fuchsia-100">
+              Start a sublet listing
+              <svg data-lucide="arrow-right" class="w-3.5 h-3.5" stroke-width="1.5"></svg>
+            </button>
+        </div>
+
+        <!-- Find roommates -->
+        <div class="hover-lift rounded-3xl bg-slate-950/80 border border-white/10 p-5 sm:p-6 border-gradient">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="users" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 16px; height: 16px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </span>
+              <h3 class="text-base sm:text-lg font-medium tracking-tight text-white">
+                Find roommates
+              </h3>
+            </div>
+            <span class="text-[0.7rem] text-slate-400">Compatibility first</span>
+          </div>
+          <p class="sm:text-base text-sm text-slate-300 mb-4">
+            Share your schedule, lifestyle, and budget. Hoshi matches you with students who actually fit.
+          </p>
+          <button class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-200 hover:text-emerald-100">
+              Build my roommate profile
+              <svg data-lucide="arrow-right" class="w-3.5 h-3.5" stroke-width="1.5"></svg>
+            </button>
+        </div>
+
+        <!-- Find a place -->
+        <div class="hover-lift rounded-3xl bg-slate-950/80 border border-white/10 p-5 sm:p-6 border-gradient">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="house" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(125, 211, 252); width: 16px; height: 16px;"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                </span>
+              <h3 class="text-base sm:text-lg font-medium tracking-tight text-white">
+                Find a place
+              </h3>
+            </div>
+            <span class="text-[0.7rem] text-slate-400">AI‑guided</span>
+          </div>
+          <p class="sm:text-base text-sm text-slate-300 mb-4">
+            Set your budget, distance to campus, noise level, and more. Livin handles the tedious filtering.
+          </p>
+          <button class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-sky-200 hover:text-sky-100">
+              Start a search with Hoshi
+              <svg data-lucide="arrow-right" class="w-3.5 h-3.5" stroke-width="1.5"></svg>
+            </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="mt-20 md:mt-24 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.25s_both]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div class="">
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white">
+            How Livin works
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-xl">
+            From first prompt to signed lease, Livin stays with you at every step—students and parents included.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
+        <!-- Step 1 -->
+        <div class="hover-lift rounded-3xl bg-slate-950/80 border border-white/10 p-5 sm:p-6 border-gradient">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="file-pen" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(165, 180, 252); width: 16px; height: 16px;"><path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg>
+                </span>
+              <span class="text-xs uppercase tracking-[0.16em] text-slate-400">Step 1</span>
+            </div>
+            <span class="text-xs text-slate-400">1–2 minutes</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-medium tracking-tight text-white">
+            Share your situation
+          </h3>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            Tell Hoshi about your school, budget, timeline, roommates, and non‑negotiables—just like you’d text a
+            friend.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="hover-lift rounded-3xl bg-slate-950/80 border border-white/10 p-5 sm:p-6 border-gradient">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="map-pin-house" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 16px; height: 16px;"><path d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z"></path><path d="M18 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 .601.2"></path><path d="M18 22v-3"></path><circle cx="10" cy="10" r="3"></circle></svg>
+                </span>
+              <span class="text-xs uppercase tracking-[0.16em] text-slate-400">Step 2</span>
+            </div>
+            <span class="text-xs text-slate-400">Seconds</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-medium tracking-tight text-white">
+            Get curated options
+          </h3>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            Livin surfaces verified listings, compatible roommates, and safety‑scored neighborhoods that match your
+            exact needs.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="hover-lift rounded-3xl bg-slate-950/80 border border-white/10 p-5 sm:p-6 border-gradient">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="smile" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(125, 211, 252);"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" x2="9.01" y1="9" y2="9"></line><line x1="15" x2="15.01" y1="9" y2="9"></line></svg>
+                </span>
+              <span class="text-xs uppercase tracking-[0.16em] text-slate-400">Step 3</span>
+            </div>
+            <span class="text-xs text-slate-400">Days, not weeks</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-medium tracking-tight text-white">
+            Lock in with confidence
+          </h3>
+          <p class="mt-2 text-sm sm:text-base text-slate-300">
+            Tour virtually, ask Hoshi any question, and review lease details with built‑in guidance for students and
+            parents.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose Livin -->
+  <section id="why" class="mt-20 md:mt-24 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.3s_both]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="border-gradient rounded-3xl">
+        <div class="rounded-3xl bg-slate-950/80 border border-white/10 backdrop-blur-2xl p-5 sm:p-7 lg:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+            <div class="">
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white">
+                Why students and universities choose Livin
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-xl">
+                Livin is built with safety, clarity, and trust at the center—so students feel supported and parents stay
+                informed.
+              </p>
+
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base">
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-4">
+                  <div class="flex items-center gap-2 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="lock" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 16px; height: 16px;"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <p class="text-sm font-medium tracking-tight text-white">Verified protection</p>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300">
+                    ID and university email checks, fraud detection, and listing review before anything goes live.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-4">
+                  <div class="flex items-center gap-2 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="house" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(125, 211, 252); width: 16px; height: 16px;"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    <p class="text-sm font-medium tracking-tight text-white">Neighborhood clarity</p>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300">
+                    Commute times, late‑night safety insights, and noise levels summarized in plain language.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-4">
+                  <div class="flex items-center gap-2 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="lock" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(165, 180, 252); width: 16px; height: 16px;"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" class=""></rect><path d="M7 11V7a5 5 0 0 1 10 0v4" class=""></path></svg>
+                    <p class="text-sm font-medium tracking-tight text-white">Lease explained</p>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300">
+                    Hoshi highlights key terms—rent dates, deposits, and rules—so nothing important is buried in fine
+                    print.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-4">
+                  <div class="flex items-center gap-2 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="" data-lucide="lock" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(240, 171, 252);"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <p class="text-sm font-medium tracking-tight text-white">Partner‑ready</p>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300">
+                    University‑grade dashboards, reporting, and compliance to support housing teams at scale.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metrics & badges -->
+            <div class="lg:space-y-5 space-y-4">
+              <div class="rounded-2xl bg-gradient-to-br from-indigo-500/20 via-sky-500/10 to-slate-950 border border-white/15 p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs uppercase tracking-[0.16em] text-slate-200">Impact</span>
+                  <span class="inline-flex items-center gap-1.5 text-xs text-emerald-200">
+                      <svg data-lucide="trending-up" class="w-3.5 h-3.5" stroke-width="1.5"></svg>
+                      4.8 / 5 satisfaction
+                    </span>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-sm text-slate-100">
+                  <div class="">
+                    <p class="text-xs text-slate-300 mb-1">Students</p>
+                    <p class="text-lg font-medium tracking-tight text-white">120k+</p>
+                  </div>
+                  <div class="">
+                    <p class="text-xs text-slate-300 mb-1">Universities</p>
+                    <p class="text-lg font-medium tracking-tight text-white">85+</p>
+                  </div>
+                  <div class="">
+                    <p class="text-xs text-slate-300 mb-1">Avg. time saved</p>
+                    <p class="text-lg font-medium tracking-tight text-white">9 hrs</p>
+                  </div>
+                </div>
+                <div class="mt-4 h-[0.2rem] rounded-full bg-slate-900/70 overflow-hidden">
+                  <div class="h-full w-3/4 bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400"></div>
+                </div>
+                <p class="mt-2 text-[0.75rem] text-slate-200">
+                  Students report faster decisions, fewer surprises, and smoother move‑ins.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-4 flex flex-col justify-between">
+                  <div class="flex items-center gap-2 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="users-round" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 16px; height: 16px;"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg>
+                    <span class="text-sm font-medium tracking-tight text-white">Partner verified</span>
+                  </div>
+                  <p class="text-[0.75rem] text-slate-300">
+                    Preferred by housing offices at leading universities.
+                  </p>
+                </div>
+                <div class="flex flex-col bg-slate-900/80 border-white/10 border rounded-2xl pt-4 pr-4 pb-4 pl-4 justify-between">
+                  <div class="flex items-center gap-2 mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="lock" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(125, 211, 252); width: 16px; height: 16px;"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span class="text-sm font-medium tracking-tight text-white">Privacy first</span>
+                  </div>
+                  <p class="text-[0.75rem] text-slate-300">
+                    Clear controls for what roommates and landlords can see.
+                  </p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-950/90 border border-white/10 p-4 flex items-center justify-between gap-4">
+                <div class="text-xs sm:text-sm text-slate-200">
+                  <p class="font-medium tracking-tight text-white mb-1">
+                    Built for students. Designed for parents.
+                  </p>
+                  <p class="text-[0.75rem] text-slate-300">
+                    Share read‑only views, get safety summaries, and keep everyone aligned.
+                  </p>
+                </div>
+                <button class="button whitespace-nowrap">
+                    <div class="points_wrapper">
+                      <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+                      <i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i><i class="point"></i>
+                    </div>
+                    <span class="inner text-xs sm:text-sm">
+                      Explore with a parent
+                      <svg class="icon" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </span>
+                  </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="mt-20 md:mt-24 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.32s_both]">
+    <div class="sm:px-6 lg:px-8 max-w-7xl mr-auto ml-auto pr-4 pl-4">
+      <div class="border-gradient rounded-3xl">
+        <div class="rounded-3xl bg-slate-950/80 border border-white/10 backdrop-blur-2xl p-5 sm:p-7 lg:p-8">
+          <div class="flex flex-col lg:flex-row gap-8 lg:gap-10">
+            <div class="lg:w-[40%]">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[16px] h-[16px]" data-lucide="users" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(110, 231, 183); width: 16px; height: 16px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  </span>
+                <span class="text-xs uppercase tracking-[0.16em] text-slate-300">
+                    Student stories
+                  </span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white">
+                Students feel at home before they move in.
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-slate-300">
+                From first‑years to grad students, Livin turns a stressful search into a calm, guided process.
+              </p>
+
+              <div class="mt-5 grid grid-cols-3 gap-3 text-xs sm:text-sm text-slate-200">
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-3.5">
+                  <p class="text-xs text-slate-400 mb-1">Parents say</p>
+                  <p class="text-sm font-medium tracking-tight text-white">94%</p>
+                  <p class="text-[0.7rem] text-slate-400 mt-1">“more confident” choosing housing.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-3.5">
+                  <p class="text-xs text-slate-400 mb-1">Students</p>
+                  <p class="text-sm font-medium tracking-tight text-white">4.9</p>
+                  <p class="text-[0.7rem] text-slate-400 mt-1">average rating across campuses.</p>
+                </div>
+                <div class="rounded-2xl bg-slate-900/80 border border-white/10 p-3.5">
+                  <p class="text-xs text-slate-400 mb-1">Time to match</p>
+                  <p class="text-sm font-medium tracking-tight text-white">
+                    &lt; 5d
+                  </p>
+                  <p class="text-[0.7rem] text-slate-400 mt-1">to secure a place or roommate.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrolling testimonials -->
+            <div class="lg:flex-1 relative overflow-hidden max-h-[28rem] rounded-3xl">
+              <div class="testimonial-scroll-container flex flex-col gap-4 pr-1">
+                <!-- Card 1 -->
+                <article class="hover-lift rounded-3xl bg-slate-950/85 border border-white/10 p-4 sm:p-5 border-gradient">
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="">
+                      <p class="text-sm font-medium text-white tracking-tight">Amira, 1st‑year</p>
+                      <p class="text-xs text-slate-400">University of Michigan</p>
+                    </div>
+                    <div class="flex items-center gap-1 text-xs text-emerald-300">
+                      <svg data-lucide="star" class="w-3.5 h-3.5" stroke-width="1.5" fill="currentColor"></svg>
+                      <span>4.9</span>
+                    </div>
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200">
+                    “I was the first in my family to move out for school. Hoshi explained every part of my lease and
+                    even flagged that utilities weren’t included. My mom felt way better signing off.”
+                  </p>
+                  <div class="mt-3 flex items-center gap-2 text-[0.75rem] text-slate-300">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-200 px-2 py-0.5">
+                        <svg data-lucide="shield-check" class="w-3 h-3" stroke-width="1.5"></svg>
+                        Parent‑shared plan
+                      </span>
+                    <span class="text-slate-400">Saved ~8 hours of searching</span>
+                  </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="hover-lift rounded-3xl bg-slate-950/85 border border-white/10 p-4 sm:p-5 border-gradient">
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="">
+                      <p class="text-sm font-medium tracking-tight text-white">Leo, CS junior</p>
+                      <p class="text-xs text-slate-400">UC San Diego</p>
+                    </div>
+                    <div class="flex items-center gap-1 text-xs text-emerald-300">
+                      <svg data-lucide="star" class="w-3.5 h-3.5" stroke-width="1.5" fill="currentColor"></svg>
+                      <span>5.0</span>
+                    </div>
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200">
+                    “I used Livin to find two roommates for an off‑campus house. The compatibility questions were
+                    legit—no random party house vibes, just people on the same wavelength.”
+                  </p>
+                  <div class="mt-3 flex items-center gap-2 text-[0.75rem] text-slate-300">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-sky-500/15 text-sky-200 px-2 py-0.5">
+                        <svg data-lucide="users" class="w-3 h-3" stroke-width="1.5"></svg>
+                        Roommate match
+                      </span>
+                    <span class="text-slate-400">Matched in 3 days</span>
+                  </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="hover-lift rounded-3xl bg-slate-950/85 border border-white/10 p-4 sm:p-5 border-gradient">
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <p class="text-sm font-medium tracking-tight text-white">Priya, grad student</p>
+                      <p class="text-xs text-slate-400">McGill University</p>
+                    </div>
+                    <div class="flex items-center gap-1 text-xs text-emerald-300">
+                      <svg data-lucide="star" class="w-3.5 h-3.5" stroke-width="1.5" fill="currentColor"></svg>
+                      <span>4.8</span>
+                    </div>
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200">
+                    “Moving cities for a master’s program was overwhelming. Livin filtered out sketchy listings and
+                    highlighted ones other grad students loved. I signed from abroad and everything matched the photos.”
+                  </p>
+                  <div class="mt-3 flex items-center gap-2 text-[0.75rem] text-slate-300">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-fuchsia-500/15 text-fuchsia-200 px-2 py-0.5">
+                        <svg data-lucide="globe-2" class="w-3 h-3" stroke-width="1.5"></svg>
+                        International move
+                      </span>
+                    <span class="text-slate-400">Zero in‑person tours</span>
+                  </div>
+                </article>
+
+                <!-- Duplicate for loop -->
+                <article class="hover-lift rounded-3xl bg-slate-950/85 border border-white/10 p-4 sm:p-5 border-gradient">
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <p class="text-sm font-medium tracking-tight text-white">Amira, 1st‑year</p>
+                      <p class="text-xs text-slate-400">University of Michigan</p>
+                    </div>
+                    <div class="flex items-center gap-1 text-xs text-emerald-300">
+                      <svg data-lucide="star" class="w-3.5 h-3.5" stroke-width="1.5" fill="currentColor"></svg>
+                      <span>4.9</span>
+                    </div>
+                  </div>
+                  <p class="text-sm sm:text-base text-slate-200">
+                    “I was the first in my family to move out for school. Hoshi explained every part of my lease and
+                    even flagged that utilities weren’t included. My mom felt way better signing off.”
+                  </p>
+                  <div class="mt-3 flex items-center gap-2 text-[0.75rem] text-slate-300">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-200 px-2 py-0.5">
+                        <svg data-lucide="shield-check" class="w-3 h-3" stroke-width="1.5"></svg>
+                        Parent‑shared plan
+                      </span>
+                    <span class="text-slate-400">Saved ~8 hours of searching</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-slate-950 via-slate-950/70 to-transparent">
+              </div>
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="md:mt-24 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.36s_both] mt-20" id="faq">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white">
+          Questions, meet answers.
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-300">
+          If you’re wondering about something, chances are someone else already asked Hoshi.
+        </p>
+      </div>
+
+      <div class="border-gradient rounded-3xl">
+        <div class="rounded-3xl bg-slate-950/85 border border-white/10 backdrop-blur-xl divide-y divide-white/10">
+          <!-- FAQ item -->
+          <div class="accordion-item">
+            <button data-accordion-trigger="" aria-expanded="false" aria-controls="faq-1" class="flex sm:px-5 sm:text-base hover:bg-white/3 transition text-sm text-slate-100 text-left w-full pt-4 pr-4 pb-4 pl-4 gap-x-4 gap-y-4 items-center justify-between">
+                <span class="">How does Livin keep listings safe and real?</span>
+                <span class="accordion-chevron inline-flex items-center justify-center rounded-full border border-white/15 h-7 w-7 text-slate-200 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="arrow-down" data-icon-set="lucide" data-icon-replaced="true" style="width: 14px; height: 14px; color: rgb(226, 232, 240);"><path d="M12 5v14" class=""></path><path d="m19 12-7 7-7-7"></path></svg>
+                </span>
+              </button>
+            <div id="faq-1" class="px-4 sm:px-5 pb-4 text-sm text-slate-300" hidden="">
+              Every listing passes ID and university email checks, fraud scoring, and manual review for red flags.
+              We also surface community feedback and partner directly with university housing teams where available.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button data-accordion-trigger="" aria-expanded="false" aria-controls="faq-2" class="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left text-sm sm:text-base text-slate-100 hover:bg-white/3 transition">
+                <span>Can parents use Livin with their student?</span>
+                <span class="accordion-chevron inline-flex items-center justify-center transition text-slate-200 w-7 h-7 border-white/15 border rounded-full">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="arrow-down" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(226, 232, 240); width: 14px; height: 14px;"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                </span>
+              </button>
+            <div id="faq-2" class="px-4 sm:px-5 pb-4 text-sm text-slate-300" hidden="">
+              Yes. Students can share read‑only views of options, safety summaries, and lease breakdowns with family.
+              Parents can ask Hoshi questions directly without changing the student’s search.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button data-accordion-trigger="" aria-expanded="false" aria-controls="faq-3" class="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left text-sm sm:text-base text-slate-100 hover:bg-white/3 transition">
+                <span>Is Livin free for students?</span>
+                <span class="accordion-chevron inline-flex items-center justify-center rounded-full border border-white/15 h-7 w-7 text-slate-200 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="arrow-down" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(226, 232, 240); width: 14px; height: 14px;"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                </span>
+              </button>
+            <div id="faq-3" class="px-4 sm:px-5 pb-4 text-sm text-slate-300" hidden="">
+              Browsing listings, using Hoshi, and creating a roommate profile are free for students.
+              Some partner universities cover premium features like early access to new housing and concierge support.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button data-accordion-trigger="" aria-expanded="false" aria-controls="faq-4" class="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left text-sm sm:text-base text-slate-100 hover:bg-white/3 transition">
+                <span class="">What if my plans change after I find a place?</span>
+                <span class="accordion-chevron inline-flex items-center justify-center rounded-full border border-white/15 h-7 w-7 text-slate-200 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="arrow-down" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(226, 232, 240); width: 14px; height: 14px;"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                </span>
+              </button>
+            <div id="faq-4" class="px-4 sm:px-5 pb-4 text-sm text-slate-300" hidden="">
+              Life happens. Livin helps you understand your lease’s cancellation and sublet options, and can guide you
+              through safely finding someone to take over your place if your landlord allows it.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button data-accordion-trigger="" aria-expanded="false" aria-controls="faq-5" class="flex gap-4 sm:px-5 sm:text-base hover:bg-white/3 transition text-sm text-slate-100 text-left w-full pt-4 pr-4 pb-4 pl-4 gap-x-4 gap-y-4 items-center justify-between">
+                <span class="">How does Livin work with universities and housing offices?</span>
+                <span class="accordion-chevron inline-flex items-center justify-center rounded-full border border-white/15 h-7 w-7 text-slate-200 transition">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="arrow-down" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(226, 232, 240); width: 14px; height: 14px;"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                </span>
+              </button>
+            <div id="faq-5" class="px-4 sm:px-5 pb-4 text-sm text-slate-300" hidden="">
+              We partner with universities to align on safety standards, offer approved off‑campus listings, and provide
+              analytics that help schools understand where students are living off‑campus, without exposing personal
+              data.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="mt-20 md:mt-24 animate-on-scroll [animation:fadeSlideIn_0.8s_ease-out_0.4s_both]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-500/40 via-slate-950 to-sky-500/40 backdrop-blur-2xl border-gradient">
+        <div class="absolute inset-0 opacity-60" style="background-image: radial-gradient(circle at 0% 0%, rgba(248,250,252,0.15), transparent 55%), radial-gradient(circle at 100% 100%, rgba(248,250,252,0.2), transparent 55%);">
+        </div>
+        <div class="py-12 px-4 sm:px-6 lg:px-8 text-center">
+          <div class="max-w-2xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white">
+              Ready to see where you'll be Livin next?
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-slate-100/90">
+              Share a single prompt about your semester, and Hoshi will handle the heavy lifting—curated places,
+              compatible roommates, and clear safety insights in minutes.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center items-center gap-4 text-xs sm:text-sm text-slate-100/90">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="smile" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249); width: 14px; height: 14px;"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" x2="9.01" y1="9" y2="9"></line><line x1="15" x2="15.01" y1="9" y2="9"></line></svg>
+                  Free for students
+                </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="badge-check" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249); width: 14px; height: 14px;"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  Verified listings only
+                </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 backdrop-blur-sm">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[14px] h-[14px]" data-lucide="database" data-icon-set="lucide" data-icon-replaced="true" style="color: rgb(241, 245, 249);"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+                  Your data, your control
+                </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main></body></html>
